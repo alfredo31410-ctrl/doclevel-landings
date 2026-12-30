@@ -59,26 +59,26 @@ function ActiveCampaignModal({ isOpen, onClose }) {
     let submitAttempted = false;
     let redirected = false;
     document
-      .querySelectorAll('script[data-active-campaign-form="417"]')
+      .querySelectorAll('script[data-active-campaign-form="441"]')
       .forEach((script) => script.remove());
     const script = document.createElement("script");
     script.src =
-      "https://cefincapacitacion.activehosted.com/f/embed.php?id=417";
+      "https://cefincapacitacion.activehosted.com/f/embed.php?id=441";
     script.charset = "utf-8";
     script.async = true;
-    script.dataset.activeCampaignForm = "417";
+    script.dataset.activeCampaignForm = "441";
     document.body.appendChild(script);
 
     const handleClick = (event) => {
       const target = event.target;
-      if (!(target instanceof HTMLElement) || !target.closest("._form_417"))
+      if (!(target instanceof HTMLElement) || !target.closest("._form_441"))
         return;
       if (target.closest('button, input[type="submit"], ._submit'))
         submitAttempted = true;
     };
     const handleKeyDown = (event) => event.key === "Escape" && onClose();
     const observer = new MutationObserver(() => {
-      const form = document.querySelector("._form_417");
+      const form = document.querySelector("._form_441");
       const hasSuccess =
         form &&
         [
@@ -140,7 +140,7 @@ function ActiveCampaignModal({ isOpen, onClose }) {
         <p>Clase gratuita · Urgencias</p>
         <h2 id="ecg-modal-title">Regístrate para la clase</h2>
         <div className="ecg-active-campaign">
-          <div className="_form_417" />
+          <div className="_form_441" />
         </div>
       </section>
     </div>
@@ -195,11 +195,10 @@ export default function AbcDelEcgPage() {
           </p>
           <div className="ecg-event-data" aria-label="Datos de la clase">
             <span>
-              <CalendarDays aria-hidden="true" /> Miércoles 9 de diciembre
+              <CalendarDays aria-hidden="true" /> Jueves 7 de enero de 2027
             </span>
             <span>
-              <Clock3 aria-hidden="true" /> 11:00 a.m. · Hora del centro de
-              México
+              <Clock3 aria-hidden="true" /> 9:00 a. m. · Hora CDMX
             </span>
             <span>
               <Clock3 aria-hidden="true" /> Duración: 1 hora

@@ -17,7 +17,7 @@ import {
 } from "../tracking";
 import "../styles.css";
 
-const whatsappUrl = "https://chat.whatsapp.com/KKAJDWUeezR6itjOpEQbMh";
+import { groups } from "../groups";
 
 export default function AbcDelEcgGraciasPage() {
   useEffect(() => {
@@ -56,26 +56,27 @@ export default function AbcDelEcgGraciasPage() {
             liga de la clase, recordatorios y cualquier actualización
             importante.
           </p>
-          <a
-            className="ecg-cta"
-            href={whatsappUrl}
+          <form
+            action={import.meta.env.DEV ? groups[0] : "/api/ecg-whatsapp"}
+            method={import.meta.env.DEV ? "get" : "post"}
             target="_blank"
             rel="noreferrer"
           >
+            <button className="ecg-cta" type="submit">
             <MessageCircle aria-hidden="true" /> Entrar al grupo y completar mi
             registro
-          </a>
+            </button>
+          </form>
           <small>
             <Check aria-hidden="true" /> Sin entrar al grupo, no recibirás la
             liga de acceso a la clase.
           </small>
           <div className="ecg-thanks-data">
             <span>
-              <CalendarDays aria-hidden="true" /> Miércoles 9 de diciembre
+              <CalendarDays aria-hidden="true" /> Jueves 7 de enero de 2027
             </span>
             <span>
-              <Clock3 aria-hidden="true" /> 11:00 a.m. · Hora del centro de
-              México
+              <Clock3 aria-hidden="true" /> 9:00 a. m. · Hora CDMX
             </span>
             <span>
               <Clock3 aria-hidden="true" /> Duración: 1 hora
