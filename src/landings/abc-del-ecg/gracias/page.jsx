@@ -57,7 +57,7 @@ export default function AbcDelEcgGraciasPage() {
             importante.
           </p>
           <form
-            action={import.meta.env.DEV ? groups[0] : "/api/ecg-whatsapp"}
+            action={import.meta.env.DEV ? groups[0] : "/landings/api/ecg-whatsapp"}
             method={import.meta.env.DEV ? "get" : "post"}
             target="_blank"
             rel="noreferrer"

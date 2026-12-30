@@ -14,6 +14,10 @@
   ],
   "rewrites": [
     {
+      "source": "/landings/api/ecg-whatsapp",
+      "destination": "/api/ecg-whatsapp"
+    },
+    {
       "source": "/landings/assets/:path*",
       "destination": "/assets/:path*"
     },

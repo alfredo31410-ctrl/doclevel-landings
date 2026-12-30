@@ -29,7 +29,7 @@ export default async function handler(req, res) {
     const { result } = await response.json();
     if (!Number.isSafeInteger(result) || result < 1) throw new Error("Invalid counter");
     const index = Math.min(Math.floor((result - 1) / limit), groups.length - 1);
-    res.setHeader("Set-Cookie", `${campaign}=${index}; Path=/api/ecg-whatsapp; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`);
+    res.setHeader("Set-Cookie", `${campaign}=${index}; Path=/landings/api/ecg-whatsapp; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`);
     return res.redirect(303, groups[index]);
   } catch {
     console.warn("ECG WhatsApp counter unavailable, using first group");
